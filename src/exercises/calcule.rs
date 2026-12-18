@@ -27,19 +27,22 @@ Veuillez entrer votre  nombre:
     if nbr2 == 0 {
         println!("Erreur : division par zéro impossible.");
         return;
-    } 
+    }
+
+    let div: (i32, f64) = division(nbr1, nbr2);
     println!(
         "
 Addition:{}
 Soustraction:{}
 Multiplication:{}
-Divison:{}
+Divison: en entier ->{} ; en float -> {}
 Modulo:{}
         ",
         addition(nbr1, nbr2),
         soustraction(nbr1, nbr2),
         multiplication(nbr1, nbr2),
-        division(nbr1, nbr2),
+        div.0,
+        div.1,
         modulo(nbr1, nbr2)
     );
 }
@@ -56,8 +59,13 @@ fn multiplication(nb1: i32, nb2: i32) -> i32 {
     nb1 * nb2
 }
 
-fn division(nb1: i32, nb2: i32) -> i32 {
-    nb1 / nb2
+fn division(nb1: i32, nb2: i32) -> (i32, f64) {
+    let res1: i32 = nb1 / nb2;
+    let nb1: f64 = nb1 as f64;
+    let nb2: f64 = nb2 as f64;
+    let res2: f64 = nb1 / nb2;
+
+    (res1, res2)
 }
 
 fn modulo(nb1: i32, nb2: i32) -> i32 {
