@@ -1,8 +1,35 @@
-// structuration des variables a faire
+// structuration finale V3.0
+
+struct Hardware {
+    cpu_cores: u8,
+    ram_gb: f64,
+    disk_gb: u32,
+    uptime_days: u64,
+    cpu_usage: f32,
+    ram_usage: f64,
+    temperature: f32,
+    used_ram: f64,
+}
+
+struct Server {
+    server_id: String,
+    server_name: String,
+    environment: &'static str,
+    server_class: char,
+}
+
+struct Network {
+    server_ip: &'static str,
+    status: String,
+    latency: f32,
+    firewall_status: String,
+    maint: String,
+}
+
 pub fn info() {
-    let hard: (u8, u32, u64, f32, f64, f32, f64, f64) = hardware_info();
-    let server: (String, String, &'static str, char) = servers_info();
-    let network: (&'static str, String, f32, String, String) = network_info();
+    let hard: Hardware = hardware_info();
+    let server: Server = servers_info();
+    let network: Network = network_info();
     println!(
         "
         SYSTEM INFORMATION REPORT
@@ -33,80 +60,77 @@ pub fn info() {
         - Maintenance: {}
         End of report
         ",
-        server.1,
-        server.0,
-        server.3,
-        server.2,
-        hard.0,
-        hard.6,
-        hard.1,
-        hard.5,
-        hard.3,
-        hard.4,
-        hard.7,
-        network.0,
-        network.1,
-        network.2,
-        network.3,
-        hard.2,
-        network.1,
-        network.4
+        server.server_name,
+        server.server_id,
+        server.server_class,
+        server.environment,
+        hard.cpu_cores,
+        hard.ram_gb,
+        hard.disk_gb,
+        hard.temperature,
+        hard.cpu_usage,
+        hard.ram_usage,
+        hard.used_ram,
+        network.server_ip,
+        network.status,
+        network.latency,
+        network.firewall_status,
+        hard.uptime_days,
+        network.status,
+        network.maint
     );
 }
 
-fn hardware_info() -> (u8, u32, u64, f32, f64, f32, f64, f64) {
-    let cpu_cores: u8 = 8;
-    let ram_gb: f64 = 32.0;
-    let disk_gb: u32 = 512;
-    let uptime_days: u64 = 532;
-    let cpu_usage: f32 = 72.2;
-    let ram_usage: f64 = 25.75;
-    let temperature: f32 = 64.8;
-    let ram_gb: f64 = ram_gb as f64;
-    let used_ram: f64 = ((ram_gb as f64) * ram_usage) / (100_f64) ;
-
-    (
-        cpu_cores,
-        disk_gb,
-        uptime_days,
-        cpu_usage,
-        ram_usage,
-        temperature,
-        ram_gb,
-        used_ram,
-    )
+fn hardware_info() -> Hardware {
+    let mut hard = Hardware {
+        cpu_cores: 8,
+        ram_gb: 32.0,
+        disk_gb: 512,
+        uptime_days: 532,
+        cpu_usage: 72.2,
+        ram_usage: 25.75,
+        temperature: 64.8,
+        used_ram: 0.0,
+    };
+    let used_ram: f64 = (hard.ram_gb * hard.ram_usage) / (100_f64);
+    hard.used_ram = used_ram;
+    hard
 }
 
-fn servers_info() -> (String, String, &'static str, char) {
-    let server_id: String = String::from("SV-BD-1001");
-    let server_name: String = String::from("Production-01");
-    let environment: &str = "Production";
-    let server_class: char = 'P';
-
-    (server_id, server_name, environment, server_class)
+fn servers_info() -> Server {
+    Server {
+        server_id: String::from("SV-BD-1001"),
+        server_name: String::from("Production-01"),
+        environment: "Production",
+        server_class: 'P',
+    }
 }
 
-fn network_info() -> (&'static str, String, f32, String, String) {
-    let server_ip: &str = "192.168.1.10";
+fn network_info() -> Network {
+    let mut nt = Network {
+        server_ip: "192.168.1.10",
+        latency: 13.2,
+        status: String::from("OFFLINE"),
+        firewall_status: String::from("NOT ACTIVE"),
+        maint: String::from("No maintanance"),
+    };
+
     let network_active: bool = true;
-    let latency: f32 = 13.2;
-    let mut status: String = String::from("OFFLINE");
-    let mut firewall_status: String = String::from("NOT ACTIVE");
     let server_online: bool = true;
     let firewall_enabled: bool = true;
     let maintenance_mode: bool = true;
-    let mut maint: String = String::from("No maintenance");
+
     if maintenance_mode {
-        maint = String::from("Maintaining");
+        nt.maint = String::from("Maintaining");
     }
 
     if server_online && !maintenance_mode && network_active {
-        status = String::from("ONLINE");
+        nt.status = String::from("ONLINE");
     }
 
     if firewall_enabled {
-        firewall_status = String::from("ACTIVE");
+        nt.firewall_status = String::from("ACTIVE");
     }
 
-    (server_ip, status, latency, firewall_status, maint)
+    nt
 }
