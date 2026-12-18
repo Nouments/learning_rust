@@ -5,7 +5,7 @@ pub fn info() {
     let ram_gb: u32 = 32;
     let disk_gb: u32 = 512;
     let uptime_days: u64 = 532;
-    let server_id: usize = 1001;
+    let server_id: String = String::from("SV-BD-1001");
     let cpu_usage: f32 = 72.2;
     let ram_usage: f64 = 18.75;
     let temperature: f32 = 64.8;
@@ -18,21 +18,27 @@ pub fn info() {
     let server_port: u16 = 8080;
     let network_active: bool = true;
     let latency: f32 = 13.2;
-    let ram_usage: u32 = ram_usage as u32;
-    let used_ram: u32 = (ram_gb * ram_usage) / 100;
+    let ram_gb: f64 = ram_gb as f64;
+    let used_ram: u32 = ((ram_gb * ram_usage) / (100_f64)) as u32;
     let maintenance_mode: bool= true;
 
-    let mut status: String = String::from("OFFLINE");
-
-    if server_online{
-        status = String::from("ONLINE");
-    } 
-    
     let mut maint : String = String::from("No maintenance");
-    
+    let mut status: String = String::from("OFFLINE");
+    let mut firewall_status: String = String::from("NOT ACTIVE");
+
+    if firewall_enabled {
+        firewall_status = String::from("ACTIVE");
+
+    }
     if maintenance_mode {
         maint = String::from("Maintaining");
     } 
+
+    if server_online && !maintenance_mode {
+        status = String::from("ONLINE");
+    } 
+    
+
 
     println!(
         "
@@ -58,7 +64,7 @@ pub fn info() {
         - Port: {server_port}
         - Network: {network_active}
         - Average latency: {latency} ms
-        - fireeall status: {firewall_enabled}
+        - firewall status: {firewall_status}
         STATUS
         - Uptimes: {uptime_days}
         - Status: {status}
