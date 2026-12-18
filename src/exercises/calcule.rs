@@ -2,10 +2,8 @@ use std::io;
 
 pub fn run() {
     println!(
-        "
-Bienvenue sur notre calculatrice
-Veuillez entrer votre  nombre:
-        "
+"Bienvenue sur notre calculatrice
+Veuillez entrer votre  nombre:"
     );
     let mut nbr1 = String::new();
     let mut nbr2 = String::new();
