@@ -56,11 +56,11 @@ pub fn info() {
 
 fn hardware_info() -> (u8, u32, u64, f32, f64, f32, f64, f64) {
     let cpu_cores: u8 = 8;
-    let ram_gb: u16 = 32;
+    let ram_gb: f64 = 32.0;
     let disk_gb: u32 = 512;
     let uptime_days: u64 = 532;
     let cpu_usage: f32 = 72.2;
-    let ram_usage: f64 = 18.75;
+    let ram_usage: f64 = 25.75;
     let temperature: f32 = 64.8;
     let ram_gb: f64 = ram_gb as f64;
     let used_ram: f64 = ((ram_gb as f64) * ram_usage) / (100_f64) ;
