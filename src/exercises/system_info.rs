@@ -1,6 +1,6 @@
 // structuration des variables a faire
 pub fn info() {
-    let hard: (u8, u32, u64, f32, f64, f32, f64, u32) = hardware_info();
+    let hard: (u8, u32, u64, f32, f64, f32, f64, f64) = hardware_info();
     let server: (String, String, &'static str, char) = servers_info();
     let network: (&'static str, String, f32, String, String) = network_info();
     println!(
@@ -63,7 +63,7 @@ fn hardware_info() -> (u8, u32, u64, f32, f64, f32, f64, f64) {
     let ram_usage: f64 = 18.75;
     let temperature: f32 = 64.8;
     let ram_gb: f64 = ram_gb as f64;
-    let used_ram: f64 = (ram_gb * ram_usage) / (100_f64) ;
+    let used_ram: f64 = ((ram_gb as f64) * ram_usage) / (100_f64) ;
 
     (
         cpu_cores,
