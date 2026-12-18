@@ -4,7 +4,6 @@ struct Hardware {
     cpu_cores: u8,
     ram_gb: f64,
     disk_gb: u32,
-    uptime_days: u64,
     cpu_usage: f32,
     ram_usage: f64,
     temperature: f32,
@@ -16,6 +15,7 @@ struct Server {
     server_name: String,
     environment: &'static str,
     server_class: char,
+    uptime_days: u64,
 }
 
 struct Network {
@@ -75,7 +75,7 @@ pub fn info() {
         network.status,
         network.latency,
         network.firewall_status,
-        hard.uptime_days,
+        server.uptime_days,
         network.status,
         network.maint
     );
@@ -86,7 +86,6 @@ fn hardware_info() -> Hardware {
         cpu_cores: 8,
         ram_gb: 32.0,
         disk_gb: 512,
-        uptime_days: 532,
         cpu_usage: 72.2,
         ram_usage: 25.75,
         temperature: 64.8,
@@ -102,6 +101,7 @@ fn servers_info() -> Server {
         server_id: String::from("SV-BD-1001"),
         server_name: String::from("Production-01"),
         environment: "Production",
+        uptime_days: 532,
         server_class: 'P',
     }
 }
@@ -116,7 +116,7 @@ fn network_info() -> Network {
     };
 
     let network_active: bool = true;
-    let server_online: bool = true;
+    let server_online: bool = false;
     let firewall_enabled: bool = true;
     let maintenance_mode: bool = true;
 
