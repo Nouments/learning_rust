@@ -15,7 +15,7 @@ Veuillez entrer votre  nombre:
     println!("entrez le deuxieme nombre");
     io::stdin()
         .read_line(&mut nbr2)
-        .expect("impossible de lire votre nombre");
+        .expect("impossible de lire ce que vous avez entre ");
     let nbr1: i32 = nbr1
         .trim()
         .parse()
@@ -27,9 +27,7 @@ Veuillez entrer votre  nombre:
     if nbr2 == 0 {
         println!("Erreur : division par zéro impossible.");
         return;
-    } else if nbr2 < 0 {
-        println!("Attention : Il est preferable que le deuxieme nombre soit positif .");
-    }
+    } 
     println!(
         "
 Addition:{}
