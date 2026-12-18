@@ -33,8 +33,8 @@ pub fn info() {
         - Maintenance: {}
         End of report
         ",
-        server.0,
         server.1,
+        server.0,
         server.3,
         server.2,
         hard.0,
@@ -54,7 +54,7 @@ pub fn info() {
     );
 }
 
-fn hardware_info() -> (u8, u32, u64, f32, f64, f32, f64, u32) {
+fn hardware_info() -> (u8, u32, u64, f32, f64, f32, f64, f64) {
     let cpu_cores: u8 = 8;
     let ram_gb: u16 = 32;
     let disk_gb: u32 = 512;
@@ -63,7 +63,7 @@ fn hardware_info() -> (u8, u32, u64, f32, f64, f32, f64, u32) {
     let ram_usage: f64 = 18.75;
     let temperature: f32 = 64.8;
     let ram_gb: f64 = ram_gb as f64;
-    let used_ram: u32 = ((ram_gb * ram_usage) / (100_f64)) as u32;
+    let used_ram: f64 = (ram_gb * ram_usage) / (100_f64) ;
 
     (
         cpu_cores,
