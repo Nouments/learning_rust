@@ -20,11 +20,18 @@ pub fn info() {
     let latency: f32 = 13.2;
     let ram_usage: u32 = ram_usage as u32;
     let used_ram: u32 = (ram_gb * ram_usage) / 100;
+    let maintenance_mode: bool= true;
 
-    let mut status: String = String::from("MAINTENANCE");
+    let mut status: String = String::from("OFFLINE");
 
     if server_online{
-        status = String::from("OPERATIONAL");
+        status = String::from("ONLINE");
+    } 
+    
+    let mut maint : String = String::from("No maintenance");
+    
+    if maintenance_mode {
+        maint = String::from("Maintaining");
     } 
 
     println!(
@@ -55,6 +62,7 @@ pub fn info() {
         STATUS
         - Uptimes: {uptime_days}
         - Status: {status}
+        - Maintenance: {maint}
         End of report
         "
     );
