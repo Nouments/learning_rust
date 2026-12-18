@@ -1,24 +1,5 @@
 use std::io;
-
-fn addition(nb1: i32, nb2: i32) -> i32 {
-     nb1 + nb2
-}
-
-fn soustraction(nb1: i32, nb2: i32) -> i32 {
-     nb1 - nb2
-}
-
-fn multiplication(nb1: i32, nb2: i32) -> i32 {
-     nb1 * nb2
-}
-
-fn division(nb1: i32, nb2: i32) -> i32 {
-     nb1 / nb2
-}
-
-fn modulo(nb1: i32, nb2: i32) -> i32 {
-     nb1 % nb2
-}
+mod exercises;
 
 fn main() {
     println!(
@@ -58,10 +39,10 @@ Multiplication:{}
 Divison:{}
 Modulo:{}
         ",
-        addition(nbr1, nbr2),
-        soustraction(nbr1, nbr2),
-        multiplication(nbr1, nbr2),
-        division(nbr1, nbr2),
-        modulo(nbr1, nbr2)
+        exercises::calcule::addition(nbr1, nbr2),
+        exercises::calcule::soustraction(nbr1, nbr2),
+        exercises::calcule::multiplication(nbr1, nbr2),
+        exercises::calcule::division(nbr1, nbr2),
+        exercises::calcule::modulo(nbr1, nbr2)
     );
 }
