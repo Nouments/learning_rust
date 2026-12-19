@@ -1,2 +1,3 @@
 mod calcule;
-pub use calcule;
+
+pub use calcule::run;
